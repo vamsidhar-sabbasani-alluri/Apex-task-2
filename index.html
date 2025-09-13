@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vamsi's Creative Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background-color: #34495e;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #2c3e50;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    form button {
+      background-color: #2c3e50;
+      color: white;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #1a252f;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9rem;
+    }
+
+    .todo-container input {
+      width: 80%;
+      padding: 0.6rem;
+      margin-right: 0.5rem;
+    }
+
+    .todo-container button {
+      padding: 0.6rem 1rem;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .todo-container button:hover {
+      background-color: #1e8449;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: #ecf0f1;
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    ul li button {
+      background: #e74c3c;
+      border: none;
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    ul li button:hover {
+      background: #c0392b;
+    }
+
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #ecf0f1;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Vamsi's Creative Hub</h1>
+    <p>Explore, Connect, Create</p>
+  </header>
+
+  <nav>
+    <a href="#contact">Contact</a>
+    <a href="#todo">To-Do List</a>
+  </nav>
+
+  <div class="grid-container">
+    <!-- Contact Form Section -->
+    <div class="section" id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+        <div class="error" id="formError"></div>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- To-Do List Section -->
+    <div class="section" id="todo">
+      <h2>My To-Do List</h2>
+      <div class="todo-container">
+        <input type="text" id="taskInput" placeholder="Enter a task..." />
+        <button onclick="addTask()">Add</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Vamsi | Built with 💙 HTML, CSS & JS
+  </footer>
+
+  <script>
+    // Contact Form Validation
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const errorDiv = document.getElementById('formError');
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (!name || !email || !message) {
+        errorDiv.textContent = "All fields are required.";
+      } else if (!emailPattern.test(email)) {
+        errorDiv.textContent = "Please enter a valid email address.";
+      } else {
+        errorDiv.textContent = "";
+        alert("Message sent successfully!");
+        document.getElementById('contactForm').reset();
+      }
+    });
+
+    // To-Do List Logic
+    function addTask() {
+      const taskInput = document.getElementById('taskInput');
+      const taskText = taskInput.value.trim();
+      if (taskText === "") return;
+
+      const li = document.createElement('li');
+      li.textContent = taskText;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = "Remove";
+      removeBtn.onclick = () => li.remove();
+
+      li.appendChild(removeBtn);
+      document.getElementById('taskList').appendChild(li);
+      taskInput.value = "";
+    }
+  </script>
+
+</body>
+</html>
